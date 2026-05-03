@@ -1,0 +1,158 @@
+[
+  {
+    "cityName": "北京",
+    "temperature": 25.5,
+    "humidity": 45.0,
+    "windPower": "东北风 3级",
+    "weatherCondition": "晴",
+    "favorite": true,
+    "forecastThreeDays": [
+      "晴 东北风 微风 22°C ~ 28°C",
+      "多云 东风 2级 21°C ~ 27°C",
+      "阴 无持续风向 微风 19°C ~ 25°C"
+    ]
+  },
+  {
+    "cityName": "上海",
+    "temperature": 28.3,
+    "humidity": 72.0,
+    "windPower": "东南风 2级",
+    "weatherCondition": "多云",
+    "favorite": true,
+    "forecastThreeDays": [
+      "多云 东南风 2级 25°C ~ 30°C",
+      "小雨 东风 3级 24°C ~ 28°C",
+      "阴 无持续风向 微风 23°C ~ 27°C"
+    ]
+  },
+  {
+    "cityName": "广州",
+    "temperature": 32.8,
+    "humidity": 85.0,
+    "windPower": "南风 2级",
+    "weatherCondition": "雷阵雨",
+    "favorite": false,
+    "forecastThreeDays": [
+      "雷阵雨 南风 2级 28°C ~ 33°C",
+      "中雨 西南风 3级 27°C ~ 31°C",
+      "小雨 无持续风向 微风 26°C ~ 30°C"
+    ]
+  },
+  {
+    "cityName": "深圳",
+    "temperature": 30.5,
+    "humidity": 78.0,
+    "windPower": "西南风 2级",
+    "weatherCondition": "多云",
+    "favorite": false,
+    "forecastThreeDays": [
+      "多云 西南风 2级 27°C ~ 32°C",
+      "雷阵雨 南风 3级 26°C ~ 30°C",
+      "晴 无持续风向 微风 25°C ~ 31°C"
+    ]
+  },
+  {
+    "cityName": "杭州",
+    "temperature": 27.2,
+    "humidity": 68.0,
+    "windPower": "东风 3级",
+    "weatherCondition": "阴",
+    "favorite": false,
+    "forecastThreeDays": [
+      "阴 东风 3级 24°C ~ 28°C",
+      "小雨 东北风 2级 23°C ~ 27°C",
+      "多云 无持续风向 微风 22°C ~ 26°C"
+    ]
+  },
+  {
+    "cityName": "南京",
+    "temperature": 26.8,
+    "humidity": 65.0,
+    "windPower": "无持续风向 微风",
+    "weatherCondition": "晴",
+    "favorite": false,
+    "forecastThreeDays": [
+      "晴 无持续风向 微风 23°C ~ 28°C",
+      "多云 东北风 2级 22°C ~ 27°C",
+      "阴 东风 3级 21°C ~ 25°C"
+    ]
+  },
+  {
+    "cityName": "成都",
+    "temperature": 22.5,
+    "humidity": 75.0,
+    "windPower": "无持续风向 微风",
+    "weatherCondition": "阴",
+    "favorite": false,
+    "forecastThreeDays": [
+      "阴 无持续风向 微风 19°C ~ 23°C",
+      "小雨 东北风 2级 18°C ~ 22°C",
+      "多云 无持续风向 微风 17°C ~ 21°C"
+    ]
+  },
+  {
+    "cityName": "重庆",
+    "temperature": 29.5,
+    "humidity": 80.0,
+    "windPower": "无持续风向 微风",
+    "weatherCondition": "多云",
+    "favorite": false,
+    "forecastThreeDays": [
+      "多云 无持续风向 微风 26°C ~ 30°C",
+      "雷阵雨 西南风 2级 25°C ~ 28°C",
+      "阴 无持续风向 微风 24°C ~ 27°C"
+    ]
+  },
+  {
+    "cityName": "武汉",
+    "temperature": 28.0,
+    "humidity": 70.0,
+    "windPower": "无持续风向 微风",
+    "weatherCondition": "晴",
+    "favorite": false,
+    "forecastThreeDays": [
+      "晴 无持续风向 微风 25°C ~ 29°C",
+      "多云 东北风 2级 24°C ~ 28°C",
+      "小雨 东风 3级 23°C ~ 26°C"
+    ]
+  },
+  {
+    "cityName": "西安",
+    "temperature": 23.8,
+    "humidity": 50.0,
+    "windPower": "东北风 2级",
+    "weatherCondition": "晴",
+    "favorite": false,
+    "forecastThreeDays": [
+      "晴 东北风 2级 20°C ~ 24°C",
+      "多云 东风 3级 19°C ~ 23°C",
+      "阴 无持续风向 微风 18°C ~ 22°C"
+    ]
+  },
+  {
+    "cityName": "哈尔滨",
+    "temperature": 15.2,
+    "humidity": 55.0,
+    "windPower": "西北风 3级",
+    "weatherCondition": "晴",
+    "favorite": false,
+    "forecastThreeDays": [
+      "晴 西北风 3级 12°C ~ 16°C",
+      "多云 北风 2级 11°C ~ 15°C",
+      "阴 无持续风向 微风 10°C ~ 14°C"
+    ]
+  },
+  {
+    "cityName": "海口",
+    "temperature": 33.0,
+    "humidity": 88.0,
+    "windPower": "东南风 3级",
+    "weatherCondition": "雷阵雨",
+    "favorite": false,
+    "forecastThreeDays": [
+      "雷阵雨 东南风 3级 29°C ~ 34°C",
+      "中雨 南风 2级 28°C ~ 32°C",
+      "小雨 无持续风向 微风 27°C ~ 31°C"
+    ]
+  }
+]
