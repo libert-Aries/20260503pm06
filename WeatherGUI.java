@@ -16,10 +16,12 @@ public class WeatherGUI extends JFrame {
     private JPanel favoritePanel;
     
     private JButton addButton;
+    private JButton editButton;
     private JButton deleteButton;
     private JButton setFavoriteButton;
     private JButton sortAscButton;
     private JButton sortDescButton;
+    private JButton sortByNameButton;
     private JButton refreshButton;
     private JButton backupButton;
     private JButton restoreButton;
@@ -182,6 +184,11 @@ public class WeatherGUI extends JFrame {
         addButton.setBackground(new Color(100, 200, 100));
         addButton.setForeground(Color.WHITE);
         
+        editButton = new JButton("编辑城市");
+        editButton.setFont(new Font("微软雅黑", Font.PLAIN, 13));
+        editButton.setBackground(new Color(100, 180, 200));
+        editButton.setForeground(Color.WHITE);
+        
         deleteButton = new JButton("删除城市");
         deleteButton.setFont(new Font("微软雅黑", Font.PLAIN, 13));
         deleteButton.setBackground(new Color(200, 100, 100));
@@ -197,6 +204,9 @@ public class WeatherGUI extends JFrame {
         sortDescButton = new JButton("温度降序");
         sortDescButton.setFont(new Font("微软雅黑", Font.PLAIN, 13));
         
+        sortByNameButton = new JButton("按城市名");
+        sortByNameButton.setFont(new Font("微软雅黑", Font.PLAIN, 13));
+        
         refreshButton = new JButton("刷新预测");
         refreshButton.setFont(new Font("微软雅黑", Font.PLAIN, 13));
         refreshButton.setBackground(new Color(150, 200, 200));
@@ -210,21 +220,25 @@ public class WeatherGUI extends JFrame {
         restoreButton.setBackground(new Color(180, 150, 200));
         
         panel.add(addButton);
+        panel.add(editButton);
         panel.add(deleteButton);
         panel.add(setFavoriteButton);
         panel.add(new JSeparator(SwingConstants.VERTICAL));
         panel.add(sortAscButton);
         panel.add(sortDescButton);
+        panel.add(sortByNameButton);
         panel.add(refreshButton);
         panel.add(new JSeparator(SwingConstants.VERTICAL));
         panel.add(backupButton);
         panel.add(restoreButton);
         
         addButton.addActionListener(e -> showAddCityDialog());
+        editButton.addActionListener(e -> editSelectedCity());
         deleteButton.addActionListener(e -> deleteSelectedCity());
         setFavoriteButton.addActionListener(e -> toggleFavorite());
         sortAscButton.addActionListener(e -> sortByTemperature(true));
         sortDescButton.addActionListener(e -> sortByTemperature(false));
+        sortByNameButton.addActionListener(e -> sortByCityName());
         refreshButton.addActionListener(e -> refreshForecasts());
         backupButton.addActionListener(e -> performBackup());
         restoreButton.addActionListener(e -> showRestoreDialog());
@@ -449,8 +463,13 @@ public class WeatherGUI extends JFrame {
             }
             
             double temperature, humidity;
+            
             try {
                 temperature = Double.parseDouble(tempStr);
+                if (temperature < -100 || temperature > 100) {
+                    JOptionPane.showMessageDialog(dialog, "温度范围应在 -100°C 到 100°C 之间!", "错误", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(dialog, "温度格式不正确!", "错误", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -458,6 +477,10 @@ public class WeatherGUI extends JFrame {
             
             try {
                 humidity = Double.parseDouble(humidStr);
+                if (humidity < 0 || humidity > 100) {
+                    JOptionPane.showMessageDialog(dialog, "湿度范围应在 0% 到 100% 之间!", "错误", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(dialog, "湿度格式不正确!", "错误", JOptionPane.ERROR_MESSAGE);
                 return;
@@ -541,6 +564,142 @@ public class WeatherGUI extends JFrame {
         updateTableData(sorted);
         String order = ascending ? "升序" : "降序";
         detailArea.setText("已按温度" + order + "排序，共 " + sorted.size() + " 个城市");
+    }
+    
+    private void sortByCityName() {
+        List<Weather> sorted = weatherService.sortByCityName();
+        updateTableData(sorted);
+        detailArea.setText("已按城市名称排序，共 " + sorted.size() + " 个城市");
+    }
+    
+    private void editSelectedCity() {
+        int selectedRow = resultTable.getSelectedRow();
+        if (selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "请先选择要编辑的城市!", "提示", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        String cityName = (String) tableModel.getValueAt(selectedRow, 0);
+        Weather weather = weatherService.getWeatherByExactCityName(cityName);
+        
+        if (weather == null) {
+            JOptionPane.showMessageDialog(this, "城市数据不存在!", "错误", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        showEditCityDialog(weather);
+    }
+    
+    private void showEditCityDialog(final Weather weather) {
+        JDialog dialog = new JDialog(this, "编辑城市天气", true);
+        dialog.setSize(420, 380);
+        dialog.setLocationRelativeTo(this);
+        dialog.setLayout(new GridBagLayout());
+        
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 10, 5, 10);
+        gbc.anchor = GridBagConstraints.WEST;
+        
+        JLabel nameLabel = new JLabel("城市名称:");
+        JTextField nameField = new JTextField(20);
+        nameField.setText(weather.getCityName());
+        nameField.setEditable(false);
+        nameField.setForeground(Color.GRAY);
+        
+        JLabel tempLabel = new JLabel("温度(°C):");
+        JTextField tempField = new JTextField(20);
+        tempField.setText(String.valueOf(weather.getTemperature()));
+        
+        JLabel humidLabel = new JLabel("湿度(%):");
+        JTextField humidField = new JTextField(20);
+        humidField.setText(String.valueOf(weather.getHumidity()));
+        
+        JLabel windLabel = new JLabel("风力:");
+        JTextField windField = new JTextField(20);
+        windField.setText(weather.getWindPower());
+        
+        JLabel conditionLabel = new JLabel("天气状况:");
+        JComboBox<String> conditionCombo = new JComboBox<>(
+            new String[]{"晴", "多云", "阴", "小雨", "中雨", "大雨", "雷阵雨", "小雪", "中雪", "大雪", "雾"}
+        );
+        conditionCombo.setSelectedItem(weather.getWeatherCondition());
+        
+        JButton okButton = new JButton("确定");
+        JButton cancelButton = new JButton("取消");
+        
+        gbc.gridx = 0; gbc.gridy = 0; dialog.add(nameLabel, gbc);
+        gbc.gridx = 1; dialog.add(nameField, gbc);
+        
+        gbc.gridx = 0; gbc.gridy = 1; dialog.add(tempLabel, gbc);
+        gbc.gridx = 1; dialog.add(tempField, gbc);
+        
+        gbc.gridx = 0; gbc.gridy = 2; dialog.add(humidLabel, gbc);
+        gbc.gridx = 1; dialog.add(humidField, gbc);
+        
+        gbc.gridx = 0; gbc.gridy = 3; dialog.add(windLabel, gbc);
+        gbc.gridx = 1; dialog.add(windField, gbc);
+        
+        gbc.gridx = 0; gbc.gridy = 4; dialog.add(conditionLabel, gbc);
+        gbc.gridx = 1; dialog.add(conditionCombo, gbc);
+        
+        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
+        btnPanel.add(okButton);
+        btnPanel.add(cancelButton);
+        
+        gbc.gridx = 0; gbc.gridy = 5; gbc.gridwidth = 2;
+        gbc.anchor = GridBagConstraints.CENTER;
+        dialog.add(btnPanel, gbc);
+        
+        okButton.addActionListener(e -> {
+            String tempStr = tempField.getText().trim();
+            String humidStr = humidField.getText().trim();
+            String windPower = windField.getText().trim();
+            String condition = (String) conditionCombo.getSelectedItem();
+            
+            double temperature, humidity;
+            
+            try {
+                temperature = Double.parseDouble(tempStr);
+                if (temperature < -100 || temperature > 100) {
+                    JOptionPane.showMessageDialog(dialog, "温度范围应在 -100°C 到 100°C 之间!", "错误", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(dialog, "温度格式不正确!", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            try {
+                humidity = Double.parseDouble(humidStr);
+                if (humidity < 0 || humidity > 100) {
+                    JOptionPane.showMessageDialog(dialog, "湿度范围应在 0% 到 100% 之间!", "错误", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(dialog, "湿度格式不正确!", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            if (windPower.isEmpty()) {
+                windPower = "微风";
+            }
+            
+            boolean success = weatherService.updateCityWeather(
+                weather.getCityName(), temperature, humidity, windPower, condition);
+            
+            if (success) {
+                JOptionPane.showMessageDialog(dialog, "城市天气更新成功!", "成功", JOptionPane.INFORMATION_MESSAGE);
+                dialog.dispose();
+                loadAllData();
+                showCityDetail(weather.getCityName());
+            } else {
+                JOptionPane.showMessageDialog(dialog, "更新失败，请重试!", "错误", JOptionPane.ERROR_MESSAGE);
+            }
+        });
+        
+        cancelButton.addActionListener(e -> dialog.dispose());
+        
+        dialog.setVisible(true);
     }
     
     private void refreshForecasts() {
