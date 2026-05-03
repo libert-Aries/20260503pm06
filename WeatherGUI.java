@@ -28,12 +28,24 @@ public class WeatherGUI extends JFrame {
     private JButton showAllButton;
     private JButton showFavoriteButton;
     
+    private static final Font FONT_MS_YAHEI_PLAIN_12 = new Font("微软雅黑", Font.PLAIN, 12);
+    private static final Font FONT_MS_YAHEI_PLAIN_13 = new Font("微软雅黑", Font.PLAIN, 13);
+    private static final Font FONT_MS_YAHEI_PLAIN_14 = new Font("微软雅黑", Font.PLAIN, 14);
+    private static final Font FONT_MS_YAHEI_BOLD_13 = new Font("微软雅黑", Font.BOLD, 13);
+    private static final Font FONT_MS_YAHEI_BOLD_20 = new Font("微软雅黑", Font.BOLD, 20);
+    
     private static final String[] TABLE_COLUMNS = {"城市", "温度(°C)", "湿度(%)", "风力", "天气", "常用"};
     
     public WeatherGUI() {
         weatherService = new WeatherService();
         initializeGUI();
         loadAllData();
+    }
+    
+    private TitledBorder createTitledBorder(String title) {
+        TitledBorder border = BorderFactory.createTitledBorder(title);
+        border.setTitleFont(FONT_MS_YAHEI_PLAIN_13);
+        return border;
     }
     
     private void initializeGUI() {
@@ -99,7 +111,7 @@ public class WeatherGUI extends JFrame {
         panel.add(searchPanel, BorderLayout.CENTER);
         
         favoritePanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 5));
-        favoritePanel.setBorder(BorderFactory.createTitledBorder("常用城市"));
+        favoritePanel.setBorder(createTitledBorder("常用城市"));
         updateFavoriteButtons();
         panel.add(favoritePanel, BorderLayout.SOUTH);
         
@@ -116,7 +128,7 @@ public class WeatherGUI extends JFrame {
         panel.setBorder(new EmptyBorder(5, 10, 5, 10));
         
         JPanel tablePanel = new JPanel(new BorderLayout());
-        tablePanel.setBorder(BorderFactory.createTitledBorder("城市天气列表"));
+        tablePanel.setBorder(createTitledBorder("城市天气列表"));
         
         tableModel = new DefaultTableModel(TABLE_COLUMNS, 0) {
             @Override
@@ -143,7 +155,7 @@ public class WeatherGUI extends JFrame {
         tablePanel.add(tableScrollPane, BorderLayout.CENTER);
         
         JPanel detailPanel = new JPanel(new BorderLayout());
-        detailPanel.setBorder(BorderFactory.createTitledBorder("详细信息（含未来3天预测）"));
+        detailPanel.setBorder(createTitledBorder("详细信息（含未来3天预测）"));
         detailPanel.setPreferredSize(new Dimension(900, 180));
         
         detailArea = new JTextArea();
